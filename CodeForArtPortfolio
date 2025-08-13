@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Portfolio</title>
+    <style>
+        
+        :root {
+             --primary-color: #722f37; /* Deep wine red */
+    --secondary-color: #d4af37; /* Vintage gold */
+    --accent-color: #5a1d28; /* Darker wine */
+    --text-color: #3b2f2f; /* Deep brown */
+    --light-text: #f8f3e7; /* Light cream */
+    --paper-color: #fdf8f4; /* Subtle off-white background */
+    --shadow-color: rgba(0, 0, 0, 0.25);
+    --vintage-font: 'Times New Roman', serif;
+    --decorative-font: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--vintage-font);
+            background-color: var(--paper-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(210, 180, 140, 0.1) 0%,
+                rgba(139, 90, 43, 0.1) 100%
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+      
+        h1, h2, h3 {
+            font-family: var(--decorative-font);
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px var(--shadow-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                var(--accent-color),
+                transparent
+            );
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+        }
+
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-bottom: 1px dotted var(--accent-color);
+        }
+
+       
+
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+       
+        header {
+            background: linear-gradient(
+                to right,
+                var(--primary-color),
+                var(--accent-color)
+            );
+            color: var(--light-text);
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            margin-bottom: 3rem;
+            border-bottom: 8px solid var(--secondary-color);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/rice-paper-3.png');
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .tagline {
+            font-style: italic;
+            margin-top: 1rem;
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+        }
+
+       
+        nav {
+            background-color: var(--secondary-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            border-bottom: none;
+            padding: 0.5rem 1rem;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+       
+        }
+
+        
+        main {
+            padding: 2rem 0;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/old-map.png');
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+       
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--secondary-color);
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+        }
+
+        
+        
+
+       
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .artwork {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            transition: all 0.3s ease;
+            background-color: white;
+            border: 1px solid var(--secondary-color);
+        }
+
+       
+
+        .artwork img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            filter: sepia(0.3) contrast(1.1);
+            transition: filter 0.3s ease;
+        }
+
+       
+
+        .artwork-info {
+            padding: 1.5rem;
+            background-color: white;
+        }
+
+        .artwork-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .artwork-medium {
+            font-style: italic;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+
+       
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--secondary-color);
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.8);
+            font-family: var(--vintage-font);
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(160, 82, 45, 0.2);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(
+                to right,
+                var(--primary-color),
+                var(--accent-color)
+            );
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: var(--decorative-font);
+        }
+
+        button:hover {
+            background: linear-gradient(
+                to right,
+                var(--accent-color),
+                var(--primary-color)
+            );
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow-color);
+        }
+
+       
+        footer {
+            background: linear-gradient(
+                to right,
+                var(--primary-color),
+                var(--accent-color)
+            );
+            color: var(--light-text);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            color: var(--light-text);
+            font-size: 1.5rem;
+            border-bottom: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px) scale(1.1);
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+       
+        .vintage-border {
+            position: relative;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .vintage-border::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 8px solid transparent;
+            background: linear-gradient(
+                    to right,
+                    var(--primary-color),
+                    var(--accent-color)
+                )
+                border-box;
+            mask: linear-gradient(#fff 0 0) padding-box, 
+                  linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+      
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+
+            .profile-img {
+                margin-bottom: 2rem;
+            }
+
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+        }
+
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        section:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        section:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>TRIARTE</h1>
+            
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#exhibitions">Exhibitions</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section id="about">
+            <h2>About the Artists</h2>
+            <div class="about-content">
+               
+                <div>
+                    <p>Welcome to our world of vintage-inspired artistry. our work is a bridge between the classical techniques of the past and contemporary expressions. Each piece tells a story, infused with the textures and tones of bygone eras.</p>
+                    <p>With over 15 years of experience in mixed media, oil painting, and printmaking, We've developed a distinctive style that pays homage to traditional methods while exploring modern themes. Our journey began in the streets of Bengaluru, where we studied under master artisans, learning the secrets of Renaissance craftsmanship.</p>
+                    <p>When we're not in our studio, you can find us scouring antique markets for inspiration or teaching workshops on historical art techniques. Our mission is to keep the spirit of traditional art alive while making it accessible to modern audiences.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2>Selected Works</h2>
+            <div class="gallery">
+                <div class="artwork">
+                    <img src="https://i.pinimg.com/736x/c1/25/68/c12568baad9da1b342b4cf76748fef31.jpg" alt="Artwork 1">
+                    <div class="artwork-info">
+                        <div class="artwork-title">Whispers of Autumn</div>
+                        <div class="artwork-medium">Oil on Canvas, 2025</div>
+                    </div>
+                </div>
+                <div class="artwork">
+                    <img src="https://i.pinimg.com/1200x/c7/c1/36/c7c1360866ffbddd48cc74e75f0dfeaa.jpg" alt="Artwork 2">
+                    <div class="artwork-info">
+                        <div class="artwork-title">The Librarian</div>
+                        <div class="artwork-medium">Charcoal and Sepia Wash, 2022</div>
+                    </div>
+                </div>
+                <div class="artwork">
+                    <img src="https://i.pinimg.com/736x/52/81/ee/5281ee6abd79873c69b4842fe8b57455.jpg" alt="Artwork 3">
+                    <div class="artwork-info">
+                        <div class="artwork-title">Hills of Provence</div>
+                        <div class="artwork-medium">Watercolor and Gold Leaf, 2021</div>
+                    </div>
+                </div>
+                <div class="artwork">
+                    <img src="https://i.pinimg.com/736x/14/4b/ca/144bca814362500638e9fdfe92ed33c2.jpg" alt="Artwork 4">
+                    <div class="artwork-info">
+                        <div class="artwork-title">Tea Time Reverie</div>
+                        <div class="artwork-medium">Mixed Media Collage, 2023</div>
+                    </div>
+                </div>
+                <div class="artwork">
+                    <img src="https://i.pinimg.com/1200x/76/94/cb/7694cb05ca068e4b89e1f45a27a7c2f3.jpg" alt="Artwork 5">
+                    <div class="artwork-info">
+                        <div class="artwork-title">Echoes of Memory</div>
+                        <div class="artwork-medium">Encaustic and Found Objects, 2024</div>
+                    </div>
+                </div>
+                <div class="artwork">
+                    <img src="https://i.pinimg.com/736x/5a/be/72/5abe72cfdaadf260d601cc359da2795e.jpg" alt="Artwork 6">
+                    <div class="artwork-info">
+                        <div class="artwork-title">Love slowly kills</div>
+                        <div class="artwork-medium">Oil paintings, 2025</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="exhibitions">
+            <h2>Exhibitions & Awards</h2>
+            <div class="vintage-border">
+                <h3>Solo Exhibitions</h3>
+                <ul style="list-style-type: none; margin-bottom: 2rem;">
+                    <li><strong>2025</strong> - "Timeless Impressions", Grand Art Gallery, Paris</li>
+                    <li><strong>2024</strong> - "Relics of Memory", Modern Art Museum, Vienna</li>
+                    <li><strong>2023</strong> - "The Alchemy of Time", Heritage Center, Florence</li>
+                </ul>
+
+                <h3>Group Exhibitions</h3>
+                <ul style="list-style-type: none; margin-bottom: 2rem;">
+                    <li><strong>2022</strong> - International Biennale of Contemporary Art, Venice</li>
+                    <li><strong>2020</strong> - European Masters Exhibition, Berlin</li>
+                    <li><strong>2015</strong> - New Traditionalists, Tate Modern, London</li>
+                </ul>
+
+                <h3>Awards & Honors</h3>
+                <ul style="list-style-type: none;">
+                    <li><strong>2023</strong> - Prix de Tradition, French Arts Council</li>
+                    <li><strong>2025</strong> - Gold Medal, International Watercolor Society</li>
+                    <li><strong>2019</strong> - Emerging Master Award, European Art Foundation</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <div class="form-group full-width" style="text-align: center;">
+                    <button type="submit">Send Message</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>© 2025 Triarte. All rights reserved.</p>
+            <p class="copyright">Three souls, three strokes.</p>
+            <p><strong>Email:</strong> triartestudios@gmail.com</p>
+            <p><strong>Instagram:</strong> @triartestudios</p>
+            <p><strong>Phone:</strong> +91 6969696969</p>
+        </div>
+    </footer>
+
+  
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>
